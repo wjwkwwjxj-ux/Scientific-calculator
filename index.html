@@ -59,5 +59,10 @@
       <strong>Offline Standalone Mode:</strong> This file runs fully offline without any internet connection. Perfect for school devices or tablets.
     </div>
   </div>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+  </script>
 </body>
 </html>
