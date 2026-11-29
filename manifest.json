@@ -1,1 +1,19 @@
+{
+  "name": "Scientific Calculator 991",
+  "short_name": "Calc 991",
+  "start_url": "/Scientific-calculator/index.html",
+  "scope": "/Scientific-calculator/",
+  "display": "standalone",
+  "background_color": "#1e293b",
+  "theme_color": "#1e293b",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
 
