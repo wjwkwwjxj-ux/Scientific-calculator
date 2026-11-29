@@ -9,6 +9,9 @@
   "orientation": "portrait",
   "background_color": "#1e293b",
   "theme_color": "#1e293b",
+  "dir": "auto",
+  "lang": "en",
+  "categories": ["education", "utilities"],
   "icons": [
     {
       "src": "https://github.io",
@@ -21,6 +24,14 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "https://github.io",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "narrow"
     }
   ]
 }
