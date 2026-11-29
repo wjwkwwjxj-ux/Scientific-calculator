@@ -1,1 +1,62 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casio fx-991ES PLUS Replica</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #1e2025; color: #fff; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+    .calc-card { background: #272930; border: 2px solid #363840; padding: 24px; border-radius: 24px; width: 100%; max-width: 360px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); text-align: center; }
+    .brand { font-weight: bold; color: #e6e8f0; letter-spacing: 1px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 14px; }
+    .screen { background: #a4ba9d; color: #121c10; font-family: monospace; font-size: 20px; padding: 16px; text-align: right; border-radius: 8px; font-weight: bold; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2); min-height: 60px; word-break: break-all; margin-bottom: 20px; }
+    .screen-line1 { font-size: 14px; opacity: 0.8; text-align: left; min-height: 18px; margin-bottom: 4px; }
+    .btn { background: #3a3f4b; border: none; color: #fff; padding: 12px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: background 0.1s; }
+    .btn:active { background: #505666; }
+    .btn-orange { background: #ea4335; color: white; }
+    .btn-orange:active { background: #ff5c4d; }
+    .btn-primary { background: #336ef3; color: white; }
+    .btn-primary:active { background: #4d82ff; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .instructions { font-size: 12px; color: #adafb8; margin-top: 16px; line-height: 1.4; text-align: left; background: #2c2e35; padding: 10px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="calc-card">
+    <div class="brand">
+      <span>CASIO fx-991ES PLUS</span>
+      <span style="font-size: 10px; color: #fbbc04;">TWO WAY POWER</span>
+    </div>
+    <div class="screen">
+      <div class="screen-line1" id="line1">Ans</div>
+      <div id="line2">0</div>
+    </div>
+    <div class="grid">
+      <button class="btn btn-orange" onclick="document.getElementById('line1').innerText=''; document.getElementById('line2').innerText='0'">AC</button>
+      <button class="btn" onclick="var l = document.getElementById('line1'); l.innerText = l.innerText.slice(0, -1)">DEL</button>
+      <button class="btn" onclick="document.getElementById('line1').innerText += '/'">/</button>
+      <button class="btn" onclick="document.getElementById('line1').innerText += '*'">*</button>
+      
+      <button class="btn" onclick="document.getElementById('line1').innerText += '7'">7</button>
+      <button class="btn" onclick="document.getElementById('line1').innerText += '8'">8</button>
+      <button class="btn" onclick="document.getElementById('line1').innerText += '9'">9</button>
+      <button class="btn" onclick="document.getElementById('line1').innerText += '-'">-</button>
+      
+      <button class="btn" onclick="document.getElementById('line1').innerText += '4'">4</button>
+      <button class="btn" onclick="document.getElementById('line1').innerText += '5'">5</button>
+      <button class="btn" onclick="document.getElementById('line1').innerText += '6'">6</button>
+      <button class="btn" onclick="document.getElementById('line1').innerText += '+'">+</button>
+      
+      <button class="btn" onclick="document.getElementById('line1').innerText += '1'">1</button>
+      <button class="btn" onclick="document.getElementById('line1').innerText += '2'">2</button>
+      <button class="btn" onclick="document.getElementById('line1').innerText += '3'">3</button>
+      <button class="btn btn-primary" style="grid-row: span 2; height: 100%;" onclick="try { var res = eval(document.getElementById('line1').innerText.replace(/×/g,'*').replace(/÷/g,'/')); document.getElementById('line2').innerText = res !== undefined ? res : '0'; } catch(e) { document.getElementById('line2').innerText = 'Error'; }">=</button>
+      
+      <button class="btn" style="grid-column: span 2;" onclick="document.getElementById('line1').innerText += '0'">0</button>
+      <button class="btn" onclick="document.getElementById('line1').innerText += '.'">.</button>
+    </div>
+    <div class="instructions">
+      <strong>Offline Standalone Mode:</strong> This file runs fully offline without any internet connection. Perfect for school devices or tablets.
+    </div>
+  </div>
+</body>
+</html>
