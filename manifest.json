@@ -1,18 +1,29 @@
 {
+  "id": "/Scientific-calculator/",
   "name": "Scientific Calculator 991",
   "short_name": "Calc 991",
+  "description": "Advanced scientific calculator with natural display, trigonometry, matrices, and equations.",
   "start_url": "/Scientific-calculator/index.html",
   "scope": "/Scientific-calculator/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#1e293b",
   "theme_color": "#1e293b",
-  "orientation": "portrait",
+  "dir": "auto",
+  "lang": "en",
+  "categories": ["education", "utilities"],
   "icons": [
     {
       "src": "https://flaticon.com",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
