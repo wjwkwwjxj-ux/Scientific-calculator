@@ -1,68 +1,134 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>CASIO fx-991ES PLUS</title>
   <link rel="manifest" href="manifest.json">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Casio fx-991ES PLUS Replica</title>
+  <meta name="theme-color" content="#1e293b">
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #1e2025; color: #fff; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
-    .calc-card { background: #272930; border: 2px solid #363840; padding: 24px; border-radius: 24px; width: 100%; max-width: 360px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3); text-align: center; }
-    .brand { font-weight: bold; color: #e6e8f0; letter-spacing: 1px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 14px; }
-    .screen { background: #a4ba9d; color: #121c10; font-family: monospace; font-size: 20px; padding: 16px; text-align: right; border-radius: 8px; font-weight: bold; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2); min-height: 60px; word-break: break-all; margin-bottom: 20px; }
-    .screen-line1 { font-size: 14px; opacity: 0.8; text-align: left; min-height: 18px; margin-bottom: 4px; }
-    .btn { background: #3a3f4b; border: none; color: #fff; padding: 12px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: background 0.1s; }
-    .btn:active { background: #505666; }
-    .btn-orange { background: #ea4335; color: white; }
-    .btn-orange:active { background: #ff5c4d; }
-    .btn-primary { background: #336ef3; color: white; }
-    .btn-primary:active { background: #4d82ff; }
-    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .instructions { font-size: 12px; color: #adafb8; margin-top: 16px; line-height: 1.4; text-align: left; background: #2c2e35; padding: 10px; border-radius: 8px; }
+    * { box-sizing: border-box; user-select: none; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { margin: 0; background: #0f172a; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 10px; }
+    .calc { background: #1e293b; width: 100%; max-width: 390px; border-radius: 24px; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); border: 2px solid #334155; }
+    .brand { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .brand-title { color: #f8fafc; font-weight: 800; font-size: 14px; letter-spacing: 1px; }
+    .brand-sub { color: #38bdf8; font-style: italic; font-size: 12px; font-weight: 600; }
+    .screen { background: #cbd5e1; border-radius: 12px; padding: 12px; margin-bottom: 14px; border: 3px solid #475569; min-height: 95px; display: flex; flex-direction: column; justify-content: space-between; }
+    .status-bar { display: flex; gap: 8px; font-size: 11px; font-weight: bold; color: #334155; }
+    .badge { background: #94a3b8; padding: 1px 5px; border-radius: 4px; }
+    .badge.active { background: #0f172a; color: #f8fafc; }
+    .expr { font-size: 16px; color: #1e293b; text-align: left; overflow-x: auto; white-space: nowrap; min-height: 22px; font-family: monospace; }
+    .res { font-size: 26px; font-weight: bold; color: #0f172a; text-align: right; overflow-x: auto; font-family: monospace; }
+    .grid-sci { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 12px; }
+    .grid-main { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    button { border: none; border-radius: 8px; padding: 10px 4px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.1s; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    button:active { transform: scale(0.94); }
+    .btn-sci { background: #334155; color: #f1f5f9; font-size: 12px; padding: 8px 2px; }
+    .btn-shift { background: #ca8a04; color: #fff; }
+    .btn-alpha { background: #dc2626; color: #fff; }
+    .btn-num { background: #475569; color: #fff; font-size: 16px; padding: 12px 4px; }
+    .btn-op { background: #64748b; color: #fff; font-size: 16px; }
+    .btn-del { background: #ea580c; color: #fff; }
+    .btn-eq { background: #2563eb; color: #fff; font-size: 18px; }
   </style>
 </head>
 <body>
-  <div class="calc-card">
-    <div class="brand">
-      <span>CASIO fx-991ES PLUS</span>
-      <span style="font-size: 10px; color: #fbbc04;">TWO WAY POWER</span>
-    </div>
-    <div class="screen">
-      <div class="screen-line1" id="line1">Ans</div>
-      <div id="line2">0</div>
-    </div>
-    <div class="grid">
-      <button class="btn btn-orange" onclick="document.getElementById('line1').innerText=''; document.getElementById('line2').innerText='0'">AC</button>
-      <button class="btn" onclick="var l = document.getElementById('line1'); l.innerText = l.innerText.slice(0, -1)">DEL</button>
-      <button class="btn" onclick="document.getElementById('line1').innerText += '/'">/</button>
-      <button class="btn" onclick="document.getElementById('line1').innerText += '*'">*</button>
-      
-      <button class="btn" onclick="document.getElementById('line1').innerText += '7'">7</button>
-      <button class="btn" onclick="document.getElementById('line1').innerText += '8'">8</button>
-      <button class="btn" onclick="document.getElementById('line1').innerText += '9'">9</button>
-      <button class="btn" onclick="document.getElementById('line1').innerText += '-'">-</button>
-      
-      <button class="btn" onclick="document.getElementById('line1').innerText += '4'">4</button>
-      <button class="btn" onclick="document.getElementById('line1').innerText += '5'">5</button>
-      <button class="btn" onclick="document.getElementById('line1').innerText += '6'">6</button>
-      <button class="btn" onclick="document.getElementById('line1').innerText += '+'">+</button>
-      
-      <button class="btn" onclick="document.getElementById('line1').innerText += '1'">1</button>
-      <button class="btn" onclick="document.getElementById('line1').innerText += '2'">2</button>
-      <button class="btn" onclick="document.getElementById('line1').innerText += '3'">3</button>
-      <button class="btn btn-primary" style="grid-row: span 2; height: 100%;" onclick="try { var res = eval(document.getElementById('line1').innerText.replace(/×/g,'*').replace(/÷/g,'/')); document.getElementById('line2').innerText = res !== undefined ? res : '0'; } catch(e) { document.getElementById('line2').innerText = 'Error'; }">=</button>
-      
-      <button class="btn" style="grid-column: span 2;" onclick="document.getElementById('line1').innerText += '0'">0</button>
-      <button class="btn" onclick="document.getElementById('line1').innerText += '.'">.</button>
-    </div>
-    <div class="instructions">
-      <strong>Offline Standalone Mode:</strong> This file runs fully offline without any internet connection. Perfect for school devices or tablets.
-    </div>
+<div class="calc">
+  <div class="brand">
+    <div><div class="brand-title">CASIO</div><div class="brand-sub">fx-991ES PLUS</div></div>
+    <button class="btn-sci" style="padding:4px 8px" onclick="toggleMode()" id="modeBtn">DEG</button>
   </div>
-  <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js');
+  <div class="screen">
+    <div class="status-bar">
+      <span class="badge" id="shiftBadge">SHIFT</span>
+      <span class="badge" id="modeBadge">DEG</span>
+    </div>
+    <div class="expr" id="expr"></div>
+    <div class="res" id="res">0</div>
+  </div>
+  <div class="grid-sci">
+    <button class="btn-shift" onclick="toggleShift()">SHIFT</button>
+    <button class="btn-sci" onclick="add('abs(')">Abs</button>
+    <button class="btn-sci" onclick="add('sqrt(')">√</button>
+    <button class="btn-sci" onclick="add('^2')">x²</button>
+    <button class="btn-sci" onclick="add('^')">xⁿ</button>
+    <button class="btn-sci" onclick="add('log(')">log</button>
+    <button class="btn-sci" onclick="add('ln(')">ln</button>
+    <button class="btn-sci" onclick="trig('sin')">sin</button>
+    <button class="btn-sci" onclick="trig('cos')">cos</button>
+    <button class="btn-sci" onclick="trig('tan')">tan</button>
+    <button class="btn-sci" onclick="add('(')">(</button>
+    <button class="btn-sci" onclick="add(')')">)</button>
+    <button class="btn-sci" onclick="add('pi')">π</button>
+    <button class="btn-sci" onclick="add('e')">e</button>
+    <button class="btn-sci" onclick="add('!')">x!</button>
+    <button class="btn-sci" onclick="add('%')">%</button>
+    <button class="btn-sci" onclick="add('1/')">x⁻¹</button>
+    <button class="btn-sci" onclick="ans()">Ans</button>
+  </div>
+  <div class="grid-main">
+    <button class="btn-num" onclick="add('7')">7</button>
+    <button class="btn-num" onclick="add('8')">8</button>
+    <button class="btn-num" onclick="add('9')">9</button>
+    <button class="btn-del" onclick="del()">DEL</button>
+    <button class="btn-del" onclick="ac()">AC</button>
+    <button class="btn-num" onclick="add('4')">4</button>
+    <button class="btn-num" onclick="add('5')">5</button>
+    <button class="btn-num" onclick="add('6')">6</button>
+    <button class="btn-op" onclick="add('*')">×</button>
+    <button class="btn-op" onclick="add('/')">÷</button>
+    <button class="btn-num" onclick="add('1')">1</button>
+    <button class="btn-num" onclick="add('2')">2</button>
+    <button class="btn-num" onclick="add('3')">3</button>
+    <button class="btn-op" onclick="add('+')">+</button>
+    <button class="btn-op" onclick="add('-')">−</button>
+    <button class="btn-num" onclick="add('0')">0</button>
+    <button class="btn-num" onclick="add('.')">.</button>
+    <button class="btn-op" onclick="add('*10^')">×10ˣ</button>
+    <button class="btn-op" onclick="ans()">Ans</button>
+    <button class="btn-eq" onclick="calc()">=</button>
+  </div>
+</div>
+<script>
+  let expr = '', lastAns = 0, isDeg = true, isShift = false;
+  const exprEl = document.getElementById('expr'), resEl = document.getElementById('res');
+  function update() { exprEl.textContent = expr; }
+  function add(v) { expr += v; update(); }
+  function del() { expr = expr.slice(0, -1); update(); }
+  function ac() { expr = ''; resEl.textContent = '0'; update(); }
+  function ans() { expr += lastAns; update(); }
+  function toggleMode() {
+    isDeg = !isDeg;
+    document.getElementById('modeBtn').textContent = isDeg ? 'DEG' : 'RAD';
+    document.getElementById('modeBadge').textContent = isDeg ? 'DEG' : 'RAD';
   }
-  </script>
+  function toggleShift() {
+    isShift = !isShift;
+    document.getElementById('shiftBadge').classList.toggle('active', isShift);
+  }
+  function trig(fn) {
+    expr += (isShift ? 'a' + fn : fn) + '(';
+    if (isShift) toggleShift();
+    update();
+  }
+  function fact(n) { return n <= 1 ? 1 : n * fact(n - 1); }
+  function calc() {
+    try {
+      let s = expr.replace(/pi/g, 'Math.PI').replace(/\be\b/g, 'Math.E')
+        .replace(/sqrt\(/g, 'Math.sqrt(').replace(/abs\(/g, 'Math.abs(')
+        .replace(/log\(/g, 'Math.log10(').replace(/ln\(/g, 'Math.log(')
+        .replace(/\^/g, '**').replace(/(\d+)!/g, (_, n) => fact(Number(n)));
+      const factor = isDeg ? '(Math.PI/180)*' : '';
+      const invFactor = isDeg ? '*(180/Math.PI)' : '';
+      s = s.replace(/asin\(/g, `(Math.asin(`).replace(/acos\(/g, `(Math.acos(`).replace(/atan\(/g, `(Math.atan(`);
+      s = s.replace(/(?<!a)sin\(/g, `Math.sin(${factor}`).replace(/(?<!a)cos\(/g, `Math.cos(${factor}`).replace(/(?<!a)tan\(/g, `Math.tan(${factor}`);
+      let val = eval(s);
+      if (isDeg && /a(sin|cos|tan)/.test(expr)) val = val * (180 / Math.PI);
+      lastAns = Number(val.toPrecision(12));
+      resEl.textContent = lastAns;
+    } catch { resEl.textContent = 'Syntax ERROR'; }
+  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
 </body>
 </html>
