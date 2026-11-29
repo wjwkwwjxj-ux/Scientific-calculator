@@ -9,18 +9,15 @@
   "orientation": "portrait",
   "background_color": "#1e293b",
   "theme_color": "#1e293b",
-  "dir": "auto",
-  "lang": "en",
-  "categories": ["education", "utilities"],
   "icons": [
     {
-      "src": "https://wikimedia.org",
+      "src": "icon.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://wikimedia.org",
+      "src": "icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
